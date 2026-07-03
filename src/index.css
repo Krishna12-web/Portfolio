@@ -205,3 +205,25 @@ body {
   transform: translateZ(0) translateY(-1px);
   box-shadow: 0 10px 20px -10px rgba(124, 58, 237, 0.5);
 }
+
+/* Infinite horizontal scrolling marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  animation: marquee 30s linear infinite;
+}
+
+/* Optional hover pause for an interactive feel */
+.hover-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}

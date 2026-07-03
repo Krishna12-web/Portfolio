@@ -1,210 +1,229 @@
-import { useState, useEffect, useRef } from 'react'
-import { HomeSection } from './components/HomeSection'
+import { useEffect, useRef, useState } from 'react'
 import { AboutSection } from './components/AboutSection'
-import { SkillsSection } from './components/SkillsSection'
-import { CertificationsSection } from './components/CertificationsSection'
+import { BlogSection } from './components/BlogSection'
+import { BuildingSection } from './components/BuildingSection'
 import { ContactSection } from './components/ContactSection'
-import { Sparkles, Menu, X, ArrowUpRight } from 'lucide-react'
+import { FooterSection } from './components/FooterSection'
+import { GitHubSection } from './components/GitHubSection'
+import { HomeSection } from './components/HomeSection'
+import { ProjectsSection } from './components/ProjectsSection'
+import { SkillsSection } from './components/SkillsSection'
+import { TimelineSection } from './components/TimelineSection'
+import { TestimonialsSection } from './components/TestimonialsSection'
+import { CanvasPortrait } from './components/CanvasPortrait'
+import { GitBranch, Link2, Menu, Sparkles, X } from 'lucide-react'
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Tech Stack' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' }
+] as const
+
+type SectionId = (typeof NAV_ITEMS)[number]['id']
 
 function App() {
-  const [activeTab, setActiveTab] = useState<string>('Home')
+  const [activeSection, setActiveSection] = useState<SectionId>('home')
   const [scrollProgress, setScrollProgress] = useState<number>(0)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
-  const rafRef = useRef<number>(0)
-  const lastScrollYRef = useRef<number>(0)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const sectionRefs = useRef<Record<SectionId, HTMLElement | null>>({} as Record<SectionId, HTMLElement | null>)
+  const rafRef = useRef<number | null>(null)
 
-  // RAF-throttled scroll handler with improved performance
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as any })
-    setScrollProgress(0)
-    lastScrollYRef.current = 0
+  const setSectionRef = (id: SectionId) => (element: HTMLElement | null) => {
+    sectionRefs.current[id] = element
+  }
 
-    const handleScroll = () => {
-      if (rafRef.current) return
-      rafRef.current = requestAnimationFrame(() => {
-        const scrollY = window.scrollY
-        
-        if (Math.abs(scrollY - lastScrollYRef.current) < 2) {
-          rafRef.current = 0
-          return
-        }
-        lastScrollYRef.current = scrollY
-
-        const docHeight = document.documentElement.scrollHeight
-        const viewHeight = window.innerHeight
-        const maxScroll = docHeight - viewHeight
-        if (maxScroll <= 0) {
-          setScrollProgress(0)
-        } else {
-          const rawProgress = scrollY / maxScroll
-          setScrollProgress(Math.min(1, Math.max(0, rawProgress)))
-        }
-        rafRef.current = 0
-      })
+  const scrollToSection = (id: SectionId) => {
+    const section = sectionRefs.current[id]
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-
-    const timeoutId = setTimeout(() => {
-      window.addEventListener('scroll', handleScroll, { passive: true })
-      handleScroll()
-    }, 0)
-
-    return () => {
-      clearTimeout(timeoutId)
-      window.removeEventListener('scroll', handleScroll)
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
-    }
-  }, [activeTab])
-
-  const handleNavigate = (tab: string) => {
-    setActiveTab(tab)
+    setActiveSection(id)
     setMobileMenuOpen(false)
   }
 
-  const getWorkspaceHeight = () => {
-    switch (activeTab) {
-      case 'Home':
-        return 'h-[500vh]'
-      case 'About':
-        return 'h-[500vh]'
-      case 'Skills':
-        return 'h-[160vh]'
-      case 'Certifications':
-        return 'h-[120vh]'
-      case 'Contact':
-        return 'h-[100vh]'
-      default:
-        return 'h-[100vh]'
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY
+      const docHeight = document.documentElement.scrollHeight
+      const viewHeight = window.innerHeight
+      const maxScroll = docHeight - viewHeight
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0)
+
+      let currentSection: SectionId = 'home'
+      NAV_ITEMS.forEach((item) => {
+        const section = sectionRefs.current[item.id]
+        if (section) {
+          const top = section.getBoundingClientRect().top
+          if (top <= 120) {
+            currentSection = item.id
+          }
+        }
+      })
+      setActiveSection(currentSection)
     }
-  }
+
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    handleScroll()
+
+    const onScroll = () => {
+      if (rafRef.current) return
+      rafRef.current = requestAnimationFrame(() => {
+        handleScroll()
+        rafRef.current = null
+      })
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
 
   return (
-    <div className={`relative min-h-screen bg-[#030712] overflow-x-hidden text-white transition-colors duration-500`}>
-      
-      {/* Dynamic Background with Animated Orbs and Particles */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-violet-600/8 blur-[80px] animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-pink-600/8 blur-[80px] animate-pulse" style={{ animationDuration: '10s' }} />
-        <div className="absolute top-[40%] left-[30%] w-[300px] h-[300px] rounded-full bg-blue-600/5 blur-[60px] animate-pulse" style={{ animationDuration: '12s' }} />
-        
+    <div className="relative min-h-screen overflow-x-hidden bg-transparent text-white">
+      <div className="fixed inset-0 z-[-10] overflow-hidden pointer-events-none">
         <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-[2px] h-[2px] bg-white rounded-full"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                opacity: Math.random() * 0.3 + 0.1,
-                animation: `float ${Math.random() * 10 + 10}s linear infinite`,
-                animationDelay: `${Math.random() * 5}s`,
-              }}
-            />
-          ))}
+          <div className="relative h-full w-full overflow-hidden rounded-none bg-transparent shadow-[0_0_120px_rgba(0,0,0,0.6)]">
+            <div className="absolute inset-0 bg-transparent shadow-[inset_0_0_80px_rgba(0,0,0,0.35)]" />
+            <div className="absolute inset-0 overflow-hidden bg-transparent">
+              <CanvasPortrait progress={scrollProgress} />
+            </div>
+          </div>
         </div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(124,58,237,0.08),transparent_28%),radial-gradient(circle_at_20%_80%,rgba(59,130,246,0.04),transparent_24%)] pointer-events-none" />
       </div>
 
-      {/* Header / Premium Fixed Navbar */}
-      <header className="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/5 px-6 py-4 md:px-12 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          
-          <div 
-            onClick={() => handleNavigate('Home')} 
-            className="flex items-center gap-2 cursor-pointer group"
-            id="brand-logo"
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-full px-3 py-2 transition hover:bg-white/5"
+            onClick={() => scrollToSection('home')}
+            aria-label="Go to home"
           >
-            <div className="p-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-violet-400 group-hover:bg-violet-500/20 transition-all">
-              <Sparkles className="w-4 h-4" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-violet-500/10 text-violet-300">
+              <Sparkles className="h-4 w-4" />
             </div>
-            <span className="font-bold text-lg tracking-tight text-white">
-              Krishna<span className="text-violet-400">.S</span>
-            </span>
-          </div>
+            <span className="font-semibold tracking-tight text-white">Krishna Saini</span>
+          </button>
 
-          <nav className="hidden md:flex items-center gap-1.5" aria-label="Main Navigation">
-            {['Home', 'About', 'Skills', 'Certifications', 'Contact'].map((tab) => (
+          <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
+            {NAV_ITEMS.map((item) => (
               <button
-                key={tab}
-                id={`nav-${tab.toLowerCase()}`}
-                onClick={() => handleNavigate(tab)}
-                className={`relative px-4 py-2 text-xs font-semibold uppercase tracking-widest cursor-pointer select-none transition-all duration-300 rounded-lg ${
-                  activeTab === tab 
-                    ? 'text-white bg-white/5 border border-white/10' 
-                    : 'text-white/40 hover:text-white/80 hover:bg-white/2 border border-transparent'
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] transition ${
+                  activeSection === item.id
+                    ? 'border border-white/15 bg-white/5 text-white'
+                    : 'text-white/50 hover:text-white hover:bg-white/5'
                 }`}
+                aria-current={activeSection === item.id ? 'page' : undefined}
               >
-                {tab}
+                {item.label}
               </button>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <button
-              onClick={() => handleNavigate('Contact')}
-              className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 active:scale-98 cursor-pointer text-white"
+          <div className="hidden items-center gap-3 md:flex">
+            <a
+              href="https://github.com/Krishna12-web"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition hover:bg-white/10"
+              aria-label="GitHub"
             >
-              <span>Uplink</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+              <GitBranch className="h-4 w-4" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/krishna-saini-tech/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition hover:bg-white/10"
+              aria-label="LinkedIn"
+            >
+              <Link2 className="h-4 w-4" />
+            </a>
           </div>
 
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 md:hidden rounded-lg bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors cursor-pointer"
-            id="mobile-nav-toggle"
-            aria-label="Toggle Menu"
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 transition hover:bg-white/10 md:hidden"
+            onClick={() => setMobileMenuOpen((current) => !current)}
+            aria-label="Open mobile navigation"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+        </div>
 
+        <div
+          className={`absolute inset-x-0 top-full z-40 origin-top transform transition-all duration-300 md:hidden ${
+            mobileMenuOpen ? 'visible scale-y-100 opacity-100' : 'invisible scale-y-0 opacity-0'
+          }`}
+        >
+          <div className="mx-6 overflow-hidden rounded-3xl border border-white/10 bg-slate-950/95 p-4 shadow-2xl shadow-black/20">
+            <div className="flex flex-col gap-2">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className="rounded-2xl px-4 py-3 text-left text-sm font-semibold text-white/70 transition hover:text-white hover:bg-white/5"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
-      <div 
-        className={`fixed inset-0 z-40 bg-[#030712]/95 backdrop-blur-xl flex flex-col justify-center items-center gap-8 transition-all duration-500 md:hidden ${
-          mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
-        }`}
-      >
-        {['Home', 'About', 'Skills', 'Certifications', 'Contact'].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => handleNavigate(tab)}
-            className={`text-2xl font-bold tracking-wider uppercase ${
-              activeTab === tab ? 'text-violet-400 font-extrabold' : 'text-white/50'
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-        <button
-          onClick={() => handleNavigate('Contact')}
-          className="mt-8 px-8 py-3.5 rounded-xl btn-gradient text-sm font-semibold tracking-wider uppercase text-white"
-        >
-          Get in Touch
-        </button>
-      </div>
+      <main className="relative z-10">
+        <section ref={setSectionRef('home')} id="home">
+          <HomeSection onNavigate={() => scrollToSection('projects')} />
+        </section>
 
-      {/* Active Tab Scroll Container Workspace */}
-      <div className={`relative z-10 w-full ${getWorkspaceHeight()}`}>
-        <main id="main-content">
-          {activeTab === 'Home' && (
-            <HomeSection progress={scrollProgress} onNavigate={handleNavigate} />
-          )}
-          {activeTab === 'About' && (
-            <AboutSection progress={scrollProgress} />
-          )}
-          {activeTab === 'Skills' && (
-            <SkillsSection progress={scrollProgress} onNavigate={handleNavigate} />
-          )}
-          {activeTab === 'Certifications' && (
-            <CertificationsSection progress={scrollProgress} />
-          )}
-          {activeTab === 'Contact' && (
-            <ContactSection />
-          )}
-        </main>
-      </div>
+        <section ref={setSectionRef('about')} id="about">
+          <AboutSection />
+        </section>
 
+        <section ref={setSectionRef('stack')} id="stack">
+          <SkillsSection />
+        </section>
+
+        <section ref={setSectionRef('projects')} id="projects">
+          <ProjectsSection />
+        </section>
+
+        <section id="timeline">
+          <TimelineSection />
+        </section>
+
+        <section id="achievements">
+          <GitHubSection />
+        </section>
+
+        <section id="github">
+          <BlogSection />
+        </section>
+
+        <section id="blog">
+          <BuildingSection />
+        </section>
+
+        <section id="building">
+          <TestimonialsSection />
+        </section>
+
+        <section ref={setSectionRef('contact')} id="contact">
+          <ContactSection />
+        </section>
+      </main>
+
+      <FooterSection />
     </div>
   )
 }
