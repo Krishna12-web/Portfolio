@@ -49,7 +49,7 @@ export const HomeSection = ({ onNavigate }: HomeSectionProps) => {
               <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
                 Krishna <span className="text-transparent bg-gradient-to-r from-violet-300 via-fuchsia-300 to-cyan-300 bg-clip-text">Saini</span>
               </h1>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2.5 text-xl leading-8 text-slate-300 sm:text-2xl">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2.5 text-xlc leading-8 text-slate-300 sm:text-2xl">
                 <span className="text-slate-400">Building as an</span>
                 <span className="relative inline-block h-9 min-w-[280px] overflow-hidden">
                   <AnimatePresence mode="wait">
@@ -99,13 +99,13 @@ export const HomeSection = ({ onNavigate }: HomeSectionProps) => {
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
-                  href="/Krishna Saini Resume2 (1).pdf"
+                  href="https://ap.wps.com/cms/module/common/preview/?sid=cbCaelPR7iJNjrEt"
                   target="_blank"
                   rel="noreferrer noopener"
                   className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-violet-300/40 hover:bg-white/10"
                 >
                   <Download className="h-4 w-4" />
-                  Download Resume
+                  Resume
                 </a>
               </div>
             </FadeIn>
@@ -129,7 +129,7 @@ export const HomeSection = ({ onNavigate }: HomeSectionProps) => {
                   <Link2 className="mr-2 inline-block h-4 w-4" /> LinkedIn
                 </a>
                 <a
-                  href="mailto:krishnaasaini644@gmail.com"
+                  href="mailto:ksainiconnect@gmail.com"
                   className="rounded-full border border-white/10 bg-white/5 px-4 py-2 transition hover:bg-white/10 hover:text-white"
                 >
                   <Mail className="mr-2 inline-block h-4 w-4" /> Contact Me

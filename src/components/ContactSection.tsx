@@ -20,7 +20,7 @@ export const ContactSection: React.FC = () => {
         <FadeIn delay={0.3} y={30} duration={0.8}>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
             <a
-              href="mailto:krishnaasaini644@gmail.com"
+              href="mailto:ksainiconnect@gmail.com"
               className="px-8 py-4 rounded-xl btn-gradient text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-xl transition-all"
             >
               <Send className="w-4 h-4" />
@@ -43,11 +43,11 @@ export const ContactSection: React.FC = () => {
         <FadeIn delay={0.5} y={30} duration={0.8}>
           <div className="mt-16 grid md:grid-cols-3 gap-6">
             <a
-              href="mailto:krishnaasaini644@gmail.com"
+              href="mailto:ksainiconnect@gmail.com"
               className="glass-card p-6 rounded-2xl border border-white/10 hover:border-violet-500/20 transition-all group"
             >
               <Mail className="w-6 h-6 text-violet-400 mx-auto mb-3 group-hover:scale-110 transition-transform" />
-              <span className="text-white/80 text-sm">krishnaasaini644@gmail.com</span>
+              <span className="text-white/80 text-sm">ksainiconnect@gmail.com</span>
             </a>
             <a
               href="https://www.linkedin.com/in/krishna-saini-tech/"
