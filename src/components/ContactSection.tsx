@@ -1,6 +1,7 @@
 import React from 'react'
 import { FadeIn } from './FadeIn'
 import { Mail, Globe, Send } from 'lucide-react'
+import { MagneticText } from './MagneticText'
 
 export const ContactSection: React.FC = () => {
   return (
@@ -9,7 +10,10 @@ export const ContactSection: React.FC = () => {
         <FadeIn delay={0} y={30} duration={0.8}>
           <span className="text-violet-400 uppercase tracking-widest text-sm font-semibold">Get in Touch</span>
           <h2 className="text-4xl md:text-6xl font-black text-white mt-4 mb-6 tracking-tight">
-            Let's build something <span className="text-gradient">impactful</span>
+            <MagneticText maxShift={6} maxRotate={7}>Let's build something </MagneticText>
+            <MagneticText maxShift={6} maxRotate={7} charClassName="text-gradient">
+              impactful
+            </MagneticText>
           </h2>
           <p className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
             Available for frontend roles & freelance work. Always open to discussing new projects,

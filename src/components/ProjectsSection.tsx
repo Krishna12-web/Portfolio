@@ -1,5 +1,6 @@
 import { Rocket } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { MagneticText } from './MagneticText'
 
 const projects = [
   {
@@ -53,7 +54,9 @@ export const ProjectsSection = () => {
       <div className="relative mx-auto max-w-6xl px-6 md:px-10">
         <div className="mb-12 max-w-3xl">
           <p className="text-sm uppercase tracking-[0.34em] text-slate-400">Projects</p>
-          <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">Premium case studies for AI systems.</h2>
+          <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+            <MagneticText>Premium case studies for AI systems.</MagneticText>
+          </h2>
           <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
             Real projects built with research-grade modeling, clean architecture, and product-minded engineering.
           </p>

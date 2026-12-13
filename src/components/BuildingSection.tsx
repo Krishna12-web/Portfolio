@@ -1,5 +1,6 @@
 import { Clock3, Layers, Map } from 'lucide-react'
 import { FadeIn } from './FadeIn'
+import { MagneticText } from './MagneticText'
 
 const roadmap = [
   { title: 'AI Research', description: 'Formalizing new techniques for multimodal understanding and explainability.', icon: Layers },
@@ -15,7 +16,9 @@ export const BuildingSection = () => {
         <FadeIn>
           <div className="mb-12 max-w-3xl">
             <p className="text-sm uppercase tracking-[0.34em] text-slate-400">Currently Building</p>
-            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">Roadmap, research, and forward motion.</h2>
+            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+              <MagneticText>Roadmap, research, and forward motion.</MagneticText>
+            </h2>
             <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
               A current view of active research, learning goals, and product features that are shaping the next stage of my portfolio.
             </p>

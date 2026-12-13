@@ -1,5 +1,6 @@
 import { Code2, Cpu, Database, Layers, Server, Terminal } from 'lucide-react'
 import { FadeIn } from './FadeIn'
+import { MagneticText } from './MagneticText'
 
 const skillGroups = [
   {
@@ -48,7 +49,9 @@ export const SkillsSection = () => {
         <FadeIn>
           <div className="mb-12 max-w-3xl">
             <p className="text-sm uppercase tracking-[0.34em] text-slate-400">Skill stack</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Structured expertise for AI products.</h2>
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              <MagneticText>Structured expertise for AI products.</MagneticText>
+            </h2>
             <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
               A clean, organized skill stack built for systems engineering, model development, and production-grade architecture.
             </p>

@@ -1,5 +1,6 @@
 import { PieChart, Star, Trophy } from 'lucide-react'
 import { FadeIn } from './FadeIn'
+import { MagneticText } from './MagneticText'
 
 const events = [
   { year: '2026', title: 'Technical Head', org: 'HackLoop', detail: 'Leading product and engineering initiatives for AI-driven competition platform.' },
@@ -17,7 +18,9 @@ export const TimelineSection = () => {
         <FadeIn>
           <div className="mb-12 max-w-3xl">
             <p className="text-sm uppercase tracking-[0.34em] text-slate-400">Timeline</p>
-            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">Milestones with momentum.</h2>
+            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+              <MagneticText>Milestones with momentum.</MagneticText>
+            </h2>
             <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
               Experiences that demonstrate leadership, technical execution, and a trajectory toward impactful AI engineering.
             </p>

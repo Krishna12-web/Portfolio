@@ -1,5 +1,6 @@
 import { BookOpen, Sparkles } from 'lucide-react'
 import { FadeIn } from './FadeIn'
+import { MagneticText } from './MagneticText'
 
 const posts = [
   { title: 'How I Built NeuroVessel AI', tagline: 'Healthcare imaging, segmentation, and production model delivery.' },
@@ -16,7 +17,9 @@ export const BlogSection = () => {
         <FadeIn>
           <div className="mb-12 max-w-3xl">
             <p className="text-sm uppercase tracking-[0.34em] text-slate-400">Blog</p>
-            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">Technical writing with practical insights.</h2>
+            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+              <MagneticText>Technical writing with practical insights.</MagneticText>
+            </h2>
             <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
               Strong engineering stories and AI lessons that explain how systems are built, validated, and deployed.
             </p>

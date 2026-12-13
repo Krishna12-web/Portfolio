@@ -1,5 +1,6 @@
 import { Code2, Cpu, Layers, Sparkles } from 'lucide-react'
 import { FadeIn } from './FadeIn'
+import { MagneticText } from './MagneticText'
 
 const areas = [
   'Machine Learning',
@@ -22,7 +23,9 @@ export const AboutSection = () => {
                 <Sparkles className="h-4 w-4" />
                 <span>Who I am</span>
               </div>
-              <h2 className="text-4xl font-semibold text-white sm:text-5xl">A product-minded engineer building reliable AI systems.</h2>
+              <h2 className="text-4xl font-semibold text-white sm:text-5xl">
+                <MagneticText>A product-minded engineer building reliable AI systems.</MagneticText>
+              </h2>
               <p className="text-base leading-8 text-slate-300 sm:text-lg">
                 I design and ship solutions that merge research-grade AI with polished applications. My work focuses on healthcare imaging, predictive modeling, intelligent assistants, and high-impact automation pipelines.
               </p>

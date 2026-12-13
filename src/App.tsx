@@ -11,6 +11,7 @@ import { SkillsSection } from './components/SkillsSection'
 import { TimelineSection } from './components/TimelineSection'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { CanvasPortrait } from './components/CanvasPortrait'
+import { GlassShatterTransition, type ShatterTrigger } from './components/GlassShatterTransition'
 import { GitBranch, Link2, Menu, Sparkles, X } from 'lucide-react'
 
 const NAV_ITEMS = [
@@ -27,6 +28,8 @@ function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('home')
   const [scrollProgress, setScrollProgress] = useState<number>(0)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [shatterTrigger, setShatterTrigger] = useState<ShatterTrigger | null>(null)
+  const shatterCounterRef = useRef(0)
   const sectionRefs = useRef<Record<SectionId, HTMLElement | null>>({} as Record<SectionId, HTMLElement | null>)
   const rafRef = useRef<number | null>(null)
 
@@ -34,13 +37,51 @@ function App() {
     sectionRefs.current[id] = element
   }
 
-  const scrollToSection = (id: SectionId) => {
+  const scrollToSection = (id: SectionId, event?: React.MouseEvent<HTMLElement>) => {
     const section = sectionRefs.current[id]
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    if (!section) return
+
+    const targetTop = section.getBoundingClientRect().top + window.scrollY
+    const isAlreadyAtTarget = Math.abs(targetTop - window.scrollY) < 24
+
     setActiveSection(id)
     setMobileMenuOpen(false)
+
+    if (isAlreadyAtTarget) return
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReducedMotion) {
+      section.scrollIntoView({ behavior: 'instant', block: 'start' })
+      return
+    }
+
+    let originX = window.innerWidth / 2
+    let originY = window.innerHeight / 2
+
+    if (event) {
+      if (event.clientX !== 0 || event.clientY !== 0) {
+        originX = event.clientX
+        originY = event.clientY
+      } else if (event.currentTarget) {
+        const rect = event.currentTarget.getBoundingClientRect()
+        originX = rect.left + rect.width / 2
+        originY = rect.top + rect.height / 2
+      }
+    }
+
+    shatterCounterRef.current += 1
+    setShatterTrigger({
+      id: shatterCounterRef.current,
+      originX,
+      originY
+    })
+
+    requestAnimationFrame(() => {
+      section.scrollIntoView({ behavior: 'instant', block: 'start' })
+    })
   }
 
   useEffect(() => {
@@ -101,7 +142,7 @@ function App() {
           <button
             type="button"
             className="flex items-center gap-2 rounded-full px-3 py-2 transition hover:bg-white/5"
-            onClick={() => scrollToSection('home')}
+            onClick={(e) => scrollToSection('home', e)}
             aria-label="Go to home"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-violet-500/10 text-violet-300">
@@ -115,7 +156,7 @@ function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => scrollToSection(item.id)}
+                onClick={(e) => scrollToSection(item.id, e)}
                 className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] transition ${
                   activeSection === item.id
                     ? 'border border-white/15 bg-white/5 text-white'
@@ -170,7 +211,7 @@ function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={(e) => scrollToSection(item.id, e)}
                   className="rounded-2xl px-4 py-3 text-left text-sm font-semibold text-white/70 transition hover:text-white hover:bg-white/5"
                 >
                   {item.label}
@@ -183,7 +224,7 @@ function App() {
 
       <main className="relative z-10">
         <section ref={setSectionRef('home')} id="home">
-          <HomeSection onNavigate={() => scrollToSection('projects')} />
+          <HomeSection onNavigate={(e) => scrollToSection('projects', e)} />
         </section>
 
         <section ref={setSectionRef('about')} id="about">
@@ -224,6 +265,11 @@ function App() {
       </main>
 
       <FooterSection />
+
+      <GlassShatterTransition
+        trigger={shatterTrigger}
+        onComplete={() => setShatterTrigger(null)}
+      />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 import { FadeIn } from './FadeIn'
+import { MagneticText } from './MagneticText'
 
 const testimonials = [
   {
@@ -27,7 +28,9 @@ export const TestimonialsSection = () => {
         <FadeIn>
           <div className="mb-12 max-w-3xl">
             <p className="text-sm uppercase tracking-[0.34em] text-slate-400">Testimonials</p>
-            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">Trusted by mentors and collaborators.</h2>
+            <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+              <MagneticText>Trusted by mentors and collaborators.</MagneticText>
+            </h2>
             <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
               Early feedback from technical reviewers, mentors, and collaborators who have seen the work in action.
             </p>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { GitBranch, Sparkles, Star } from 'lucide-react'
+import { MagneticText } from './MagneticText'
 
 interface Repo {
   name: string
@@ -68,7 +69,9 @@ export const GitHubSection = () => {
       <div className="relative mx-auto max-w-6xl px-6 md:px-10">
         <div className="mb-12 max-w-3xl">
           <p className="text-sm uppercase tracking-[0.34em] text-slate-400">GitHub</p>
-          <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">Engineering work and open source impact.</h2>
+          <h2 className="mt-4 text-4xl font-semibold text-white sm:text-5xl">
+            <MagneticText>Engineering work and open source impact.</MagneticText>
+          </h2>
           <p className="mt-4 text-base leading-8 text-slate-400 sm:text-lg">
             Public contributions, repositories, and selected engineering outcomes demonstrating thoughtful AI product development.
           </p>

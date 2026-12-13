@@ -2,9 +2,10 @@ import { ArrowRight, Download, GitBranch, Link2, Mail, Sparkles } from 'lucide-r
 import { FadeIn } from './FadeIn'
 import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { MagneticText } from './MagneticText'
 
 interface HomeSectionProps {
-  onNavigate: () => void
+  onNavigate: (event?: React.MouseEvent<HTMLElement>) => void
 }
 
 const stats = [
@@ -47,7 +48,14 @@ export const HomeSection = ({ onNavigate }: HomeSectionProps) => {
 
             <FadeIn delay={0.1}>
               <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
-                Krishna <span className="text-transparent bg-gradient-to-r from-violet-300 via-fuchsia-300 to-cyan-300 bg-clip-text">Saini</span>
+                <MagneticText maxShift={6} maxRotate={7}>Krishna </MagneticText>
+                <MagneticText
+                  maxShift={6}
+                  maxRotate={7}
+                  charClassName="text-transparent bg-gradient-to-r from-violet-300 via-fuchsia-300 to-cyan-300 bg-clip-text"
+                >
+                  Saini
+                </MagneticText>
               </h1>
               <div className="flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2.5 text-xlc leading-8 text-slate-300 sm:text-2xl">
                 <span className="text-slate-400">Building as an</span>
@@ -92,7 +100,7 @@ export const HomeSection = ({ onNavigate }: HomeSectionProps) => {
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={onNavigate}
+                  onClick={(e) => onNavigate(e)}
                   className="inline-flex items-center gap-2 rounded-full bg-violet-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-400"
                 >
                   View Projects
