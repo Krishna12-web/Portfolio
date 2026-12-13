@@ -99,9 +99,8 @@ export const HomeSection = ({ onNavigate }: HomeSectionProps) => {
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
-                  href="https://ap.wps.com/cms/module/common/preview/?sid=cbCaelPR7iJNjrEt"
-                  target="_blank"
-                  rel="noreferrer noopener"
+                  href="/resume.pdf"
+                  download="Krishna_Saini_Resume.pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-violet-300/40 hover:bg-white/10"
                 >
                   <Download className="h-4 w-4" />
