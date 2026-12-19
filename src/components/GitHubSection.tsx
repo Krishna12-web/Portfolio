@@ -12,25 +12,32 @@ interface Repo {
 
 const fallbackRepos: Repo[] = [
   {
-    name: 'NeuroVessel-AI',
-    description: 'Healthcare imaging pipeline for neurovascular segmentation.',
-    html_url: '#',
-    stargazers_count: 96,
+    name: 'GenoLens',
+    description: 'Genomics workbench for biomarker discovery, ClinVar variant scoring, and FASTQ-to-VCF pipelines.',
+    html_url: 'https://github.com/Krishna12-web/GenoLens',
+    stargazers_count: 1,
     language: 'Python'
   },
   {
     name: 'GuardianLens',
-    description: 'AI-powered intelligent surveillance and safety monitoring system.',
-    html_url: '#',
-    stargazers_count: 72,
-    language: 'Python'
+    description: 'Privacy-first AI home companion for elder care.',
+    html_url: 'https://github.com/Krishna12-web/GuardianLens',
+    stargazers_count: 1,
+    language: 'TypeScript'
   },
   {
-    name: 'Emotional-Companion-AI',
-    description: 'Multimodal empathetic agent for voice and facial emotion recognition.',
-    html_url: '#',
-    stargazers_count: 48,
-    language: 'Python'
+    name: 'TLScope',
+    description: 'AI-assisted email forensic analyzer auditing SMTP/IMAP/POP3 PCAP captures.',
+    html_url: 'https://github.com/Krishna12-web/TLScope',
+    stargazers_count: 1,
+    language: 'JavaScript'
+  },
+  {
+    name: 'Voice-Khata-',
+    description: 'Voice-first digital udhaar ledger for Indian kirana shopkeepers in Hindi & Hinglish.',
+    html_url: 'https://github.com/Krishna12-web/Voice-Khata-',
+    stargazers_count: 1,
+    language: 'TypeScript'
   }
 ]
 
@@ -39,17 +46,17 @@ export const GitHubSection = () => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('https://api.github.com/users/Krishna12-web/repos?per_page=100')
+    fetch('https://api.github.com/users/Krishna12-web/repos?sort=updated&per_page=100')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
           const parsed = data
-            .filter((repo) => !repo.fork)
-            .sort((a, b) => b.stargazers_count - a.stargazers_count)
+            .filter((repo) => !repo.fork && repo.name !== 'Krishna12-web')
+            .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
             .slice(0, 4)
             .map((repo) => ({
               name: repo.name,
-              description: repo.description || 'No description provided.',
+              description: repo.description || 'Explore repository source code and documentation on GitHub.',
               html_url: repo.html_url,
               stargazers_count: repo.stargazers_count,
               language: repo.language

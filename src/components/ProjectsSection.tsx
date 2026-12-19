@@ -1,14 +1,114 @@
-import { Rocket } from 'lucide-react'
+import { ExternalLink, GitBranch, Rocket } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { MagneticText } from './MagneticText'
 
-const projects = [
+interface ProjectItem {
+  title: string
+  description: string
+  problem: string
+  solution: string
+  stack: string[]
+  repoUrl?: string
+  liveUrl?: string
+}
+
+const projects: ProjectItem[] = [
+  {
+    title: 'GenoLens',
+    description: 'Genomics workbench and pipeline for biomarker discovery, ClinVar variant pathogenicity scoring, and FASTQ-to-VCF analysis.',
+    problem: 'Genomics workflows often suffer from data leakage in biomarker selection and fragmented command-line tooling.',
+    solution: 'Built a workbench with Welch t-tests, Benjamini-Hochberg FDR, fold-isolated L1 logistic regression, gradient-boosted variant scoring, and an nf-core/sarek pipeline.',
+    stack: ['Python', 'Scikit-Learn', 'Nextflow', 'ClinVar', 'Docker'],
+    repoUrl: 'https://github.com/Krishna12-web/GenoLens'
+  },
+  {
+    title: 'GuardianLens',
+    description: 'Privacy-first AI home companion for elder care designed so aging at home feels safe, not surveilled.',
+    problem: 'Traditional home monitoring relies on invasive cloud video feeds and slow manual oversight.',
+    solution: 'Engineered a privacy-first AI companion using Python, FastAPI, React, and NEAR Protocol to detect safety events locally and deliver instant alerts.',
+    stack: ['TypeScript', 'React', 'Python', 'FastAPI', 'NEAR Protocol'],
+    repoUrl: 'https://github.com/Krishna12-web/GuardianLens'
+  },
+  {
+    title: 'TLScope',
+    description: 'AI-assisted email forensic analyzer auditing SMTP, IMAP, and POP3 cryptographic security from PCAP network captures.',
+    problem: 'Auditing email server traffic for outdated TLS, weak ciphers, and plaintext leaks requires deep manual packet inspection.',
+    solution: 'Integrated TShark packet parsing with Geo-IP mapping and an AI security assistant for clear risk summaries and remediation steps.',
+    stack: ['JavaScript', 'TShark', 'Network Forensics', 'Geo-IP', 'AI Security'],
+    repoUrl: 'https://github.com/Krishna12-web/TLScope'
+  },
+  {
+    title: 'Voice Khata',
+    description: 'Voice-first digital udhaar (credit) ledger built for Indian kirana shopkeepers using natural Hindi and Hinglish conversations.',
+    problem: 'Typing customer names and credit entries into English-first dashboards slows shopkeepers down during peak hours.',
+    solution: 'Created a conversational voice ledger to record credit, track balances, and send automated WhatsApp payment reminders.',
+    stack: ['TypeScript', 'React', 'Voice AI', 'Hindi/Hinglish', 'WhatsApp'],
+    repoUrl: 'https://github.com/Krishna12-web/Voice-Khata-'
+  },
+  {
+    title: 'Munim',
+    description: 'Payment analytics app for small merchants turning CSV reports and Paytm settlements into sales forecasts and customer insights.',
+    problem: 'Small merchants lack simple tools to spot unusual sales days, forecast cash flow, and re-engage lapsed customers.',
+    solution: 'Built secure merchant accounts with encrypted Paytm sync, weekday-weighted forecasting, anomaly detection, and WhatsApp follow-up drafts.',
+    stack: ['Python', 'Analytics', 'Forecasting', 'Paytm Sync', 'Encryption'],
+    repoUrl: 'https://github.com/Krishna12-web/Munim'
+  },
+  {
+    title: 'EchoGuard',
+    description: 'Privacy-first offline desktop app scanning microphone audio with on-device Vosk transcription to flag scam and ransom indicators.',
+    problem: 'Phone and voice scam detection tools often require cloud audio uploads that compromise user privacy.',
+    solution: 'Implemented fully offline Vosk speech-to-text with heuristic scam detection, local SQLite logging, and periodic reports.',
+    stack: ['Python', 'Vosk', 'SQLite', 'Offline NLP', 'Desktop'],
+    repoUrl: 'https://github.com/Krishna12-web/EchoGuard'
+  },
   {
     title: 'NeuroVessel AI',
     description: 'AI platform for neurovascular image analysis that reduces manual segmentation time and improves diagnosis accuracy.',
     problem: 'Manual evaluation of neurovascular scans is expensive, slow, and error-prone.',
     solution: 'Developed end-to-end pipelines for preprocessing, model training, and inference delivering clinical-grade segmentation insights.',
-    stack: ['Python', 'PyTorch', 'OpenCV', 'FastAPI', 'Google Cloud']
+    stack: ['Python', 'PyTorch', 'OpenCV', 'FastAPI', 'Google Cloud'],
+    repoUrl: 'https://github.com/Krishna12-web/NeuroVessel-AI2'
+  },
+  {
+    title: 'ProfitCatalyst',
+    description: 'MSP growth and IT budget optimization platform combining profitability analytics, client management, and Gemini AI insights.',
+    problem: 'Managed service providers juggle fragmented sales, margin, and client reporting tools across multiple dashboards.',
+    solution: 'Unified MRR tracking, margin breakdowns, pipeline integrations, and Gemini-powered executive summaries in a glassmorphic SPA.',
+    stack: ['TypeScript', 'React', 'Gemini API', 'Analytics', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/Krishna12-web/ProfitCatalyst'
+  },
+  {
+    title: 'ReMat (MartKart)',
+    description: 'Hyperlocal marketplace for buying and selling leftover construction materials nearby to reduce job-site waste.',
+    problem: 'Usable surplus building materials frequently go to waste because local contractors lack an easy way to trade them.',
+    solution: 'Built a full-featured marketplace with photo listings, location search, purchase requests, and seller ratings.',
+    stack: ['JavaScript', 'Marketplace', 'Search', 'Reviews'],
+    repoUrl: 'https://github.com/Krishna12-web/ReMat'
+  },
+  {
+    title: 'WiVigil',
+    description: 'Experimental Wi-Fi Channel State Information (CSI) sensing system using dual ESP32 boards and Python signal analysis.',
+    problem: 'Camera-free room activity sensing requires capturing and interpreting subtle wireless signal perturbations.',
+    solution: 'Built an ESP32 transmitter-receiver USB serial pipeline with Python scripts to collect and analyze CSI patterns for walking and sitting.',
+    stack: ['Python', 'ESP32', 'Wi-Fi CSI', 'Signal Processing', 'IoT'],
+    repoUrl: 'https://github.com/Krishna12-web/WiVigil'
+  },
+  {
+    title: 'Whitehat',
+    description: 'Cinematic ultra-luxury real estate platform featuring a 150-frame scroll-triggered canvas animation and curated estate showcases.',
+    problem: 'High-end architectural portfolios need fluid, tactile visual storytelling without sacrificing scroll responsiveness.',
+    solution: 'Engineered sequential 150-frame canvas playback synchronized with GSAP ScrollTrigger and modern UI components.',
+    stack: ['JavaScript', 'GSAP', 'HTML5 Canvas', 'ScrollTrigger'],
+    repoUrl: 'https://github.com/Krishna12-web/Whitehat',
+    liveUrl: 'https://whitehat-phi.vercel.app'
+  },
+  {
+    title: 'Jarvis Assistant',
+    description: 'Voice-powered automation assistant with NLP, system control, and intelligent task orchestration.',
+    problem: 'Non-technical users need a reliable assistant to automate productivity workflows.',
+    solution: 'Built a modular listener-parsing-action system using speech recognition, task planning, and browser automation.',
+    stack: ['Python', 'SpeechRecognition', 'NLP', 'Flask', 'UI Automation'],
+    repoUrl: 'https://github.com/Krishna12-web/Jarvis-chatbot'
   },
   {
     title: 'AURA AI Indicator',
@@ -23,20 +123,6 @@ const projects = [
     problem: 'Existing assistants feel generic and lack emotional awareness.',
     solution: 'Integrated emotion detection models and memory scaffolding to personalize responses and maintain context.',
     stack: ['Python', 'TensorFlow', 'OpenCV', 'FastAPI', 'React']
-  },
-  {
-    title: 'Jarvis Assistant',
-    description: 'Voice-powered automation assistant with NLP, system control, and intelligent task orchestration.',
-    problem: 'Non-technical users need a reliable assistant to automate productivity workflows.',
-    solution: 'Built a modular listener-parsing-action system using speech recognition, task planning, and browser automation.',
-    stack: ['Python', 'SpeechRecognition', 'NLP', 'Flask', 'UI Automation']
-  },
-  {
-    title: 'GuardianLens',
-    description: 'AI-powered intelligent surveillance and safety monitoring system designed to detect suspicious activities and improve real-time security.',
-    problem: 'Manual safety monitoring of camera feeds is labor-intensive, slow to respond, and prone to human oversight.',
-    solution: 'Developed deep learning models using computer vision to analyze live camera feeds, identify suspicious behavior, and generate instant alerts.',
-    stack: ['Python', 'OpenCV', 'YOLO', 'PyTorch', 'React']
   },
   {
     title: 'Lunar DEM Research',
@@ -100,7 +186,32 @@ export const ProjectsSection = () => {
                 ))}
               </div>
 
-
+              {(project.repoUrl || project.liveUrl) && (
+                <div className="mt-6 flex flex-wrap gap-3 pt-2">
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-violet-400/35 hover:bg-white/10 hover:text-white"
+                    >
+                      <GitBranch className="h-3.5 w-3.5 text-violet-300" />
+                      View on GitHub
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-xs font-medium text-cyan-200 transition hover:border-cyan-400/40 hover:bg-cyan-500/20 hover:text-white"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Live Demo
+                    </a>
+                  )}
+                </div>
+              )}
             </motion.article>
           ))}
         </div>
